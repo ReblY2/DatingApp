@@ -1,20 +1,22 @@
 import { Box } from "@mui/material";
 
 import { RegisterProcess } from "@/processes/register";
+import { auth } from "@/auth";
 
 import style from "../../../guestPages.module.scss";
 import HeroBlock from "../../../HeroBlock";
 
 // Server-rendered page component for the start page.
-const Startpage: React.FC = async () => {
-  // Render the component's JSX structure.
+const SignUpPage: React.FC = async () => {
+  const session = await auth();
+
   return (
     <Box className={`${style.mainBlock} ${style.signUpPage}`}>
-      <HeroBlock forPage="signUpPage" />
-      <RegisterProcess />
+      <HeroBlock forPageGroup="auth" />
+      <RegisterProcess onboardingStep={session?.user.onboardingStep} />
     </Box>
   );
 };
 
 // Server-rendered page component for the start page.
-export default Startpage;
+export default SignUpPage;

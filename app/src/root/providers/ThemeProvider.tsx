@@ -1,50 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import classNames from "classnames";
-import { ThemeProvider as Provider } from "@mui/material";
+import { ThemeProvider } from "@mui/material";
+import { useTheme } from "next-themes";
+import { useMemo } from "react";
 
-import { useAppDispatch, useAppSelector } from "@/shared/lib";
-import { selectTheme } from "@/shared/model";
-import { TChildren, TTheme } from "@/shared/types";
-import { setTheme } from "@/shared/model";
-import { ThemeContext } from "@/shared/contexts";
+import { TChildren } from "@/shared/types";
 import { darkTheme, lightTheme } from "@/shared/themes";
+
 import "@/shared/styles/globals.scss";
 
 // Provider component that supplies context or store values for Theme.
-const ThemeProvider: React.FC<Props> = ({ children, cookiesTheme }) => {
-  const storeTheme = useAppSelector(selectTheme);
-  const dispatch = useAppDispatch();
+const Provider: React.FC<Props> = ({ children }) => {
+  // Next-themes hook to access the current theme and resolved theme.
+  const { resolvedTheme } = useTheme();
 
-  const [currentTheme, setCurrentTheme] = useState<TTheme>(
-    cookiesTheme || storeTheme,
-  );
-
-  useEffect(() => {
-    if (cookiesTheme && cookiesTheme !== storeTheme) {
-      dispatch(setTheme(cookiesTheme));
-    }
-    // eslint-disable-next-line
-  }, [dispatch]);
-
-  useEffect(() => {
-    if (storeTheme !== currentTheme) {
-      setCurrentTheme(storeTheme);
-    }
-  }, [storeTheme, currentTheme]);
+  const theme = useMemo(() => {
+    return resolvedTheme === "light" ? lightTheme : darkTheme;
+  }, [resolvedTheme]);
 
   // Render the component's JSX structure.
-  return (
-    <ThemeContext.Provider value={currentTheme}>
-      <Provider theme={currentTheme === "dark" ? darkTheme : lightTheme}>
-        <div className={classNames(currentTheme, "theme-wrap")}>{children}</div>
-      </Provider>
-    </ThemeContext.Provider>
-  );
+  return <ThemeProvider theme={theme}>{children}</ThemeProvider>;
 };
 
 // Provider that supplies Theme context or state.
-export default ThemeProvider;
+export default Provider;
 // Exported type alias used for typing shared data shapes.
-export type Props = { children: TChildren; cookiesTheme?: TTheme };
+export type Props = { children: TChildren };

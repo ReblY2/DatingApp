@@ -6,13 +6,12 @@ import PeopleIcon from "@mui/icons-material/People";
 import RecentActorsIcon from "@mui/icons-material/RecentActors";
 import EditIcon from "@mui/icons-material/Edit";
 import Logout from "@mui/icons-material/Logout";
+import { useTheme } from "@mui/material";
+import { useSession } from "next-auth/react";
 
-import { useAuth } from "@/features/auth/client";
-import { useMenu, useTheme } from "@/shared/lib";
+import { useMenu } from "@/shared/lib";
 import { UIMenu } from "@/shared/ui";
 import { Colors } from "@/shared/types";
-import { selectAvatar } from "@/entities/avatar/client";
-import { useAppSelector } from "@/shared/lib";
 
 import AccountMenuBtn from "./AccountMenuBtn";
 
@@ -20,17 +19,16 @@ import AccountMenuBtn from "./AccountMenuBtn";
 const AccountMenu = () => {
   const { anchorEl, handleClick, handleClose, isOpen } = useMenu();
 
-  const theme = useTheme();
-  const auth = useAuth();
-  const avatar = useAppSelector(selectAvatar);
+  const theme = useTheme().palette.mode;
+  const { data } = useSession();
 
   // Render the component's JSX structure.
   return (
     <>
       <AccountMenuBtn
-        firstName={auth?.firstName}
-        lastName={auth?.lastName}
-        avatar={avatar}
+        firstName={data?.user.accountInfo?.firstName}
+        lastName={data?.user.accountInfo?.lastName}
+        avatar={data?.user.avatar}
         handleClick={handleClick}
         isOpen={isOpen}
       />

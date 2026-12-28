@@ -1,66 +1,81 @@
 "use client";
-import { Box, Button } from "@mui/material";
-import { ChangeEventHandler, useEffect, useRef, useState } from "react";
+import { Box, Button, SxProps } from "@mui/material";
+import {
+  ChangeEventHandler,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import UploadIcon from "@mui/icons-material/Upload";
+import { useTransition } from "react";
 
 import { useDragAndDrop } from "@/shared/lib";
-import { BaseBtn, VisuallyHiddenInput } from "@/shared/ui";
+import { BackdropLoader, BaseBtn, VisuallyHiddenInput } from "@/shared/ui";
 import { Avatar } from "@/entities/avatar";
 
-import { getFileUrl } from "../lib/setFileUrl";
-import { useUploadAvatarMutation } from "../api/avatarApi";
+import { uploadAvatarAction } from "../api/updateAvatarAction";
 
 import AvatarEditForm, { onUploadSubmit } from "./AvatarEditForm";
 
 // Form component that captures upload input.
-const UploadForm: React.FC<Props> = ({ onSuccess }) => {
+const UploadForm: React.FC<Props> = ({ onSuccess, sx }) => {
   const dropAreaRef = useRef<HTMLDivElement | null>(null);
-  const { file, isDragging, error } = useDragAndDrop(
-    ["image/png", "image/jpeg", "image/webp"],
+  const [selectedFile, setSelectedFile] = useState<File>();
+  const [isSubmitting, startSubmitting] = useTransition();
+
+  const { isDragging, error } = useDragAndDrop(
+    (file) => setSelectedFile(file),
     dropAreaRef,
+    ["image/png", "image/jpeg", "image/webp"],
   );
 
-  const [selectedFile, setSelectedFile] = useState<File>();
-  const [avatarUrl, setAvatarUrl] = useState<string>();
-  const [uploadAvatar, result] = useUploadAvatarMutation();
+  const avatarUrl = useMemo(() => {
+    if (!selectedFile) return undefined;
 
-  const onSubmit: onUploadSubmit = (data) => {
+    return URL.createObjectURL(selectedFile);
+  }, [selectedFile]);
+
+  useEffect(() => {
+    return () => {
+      if (avatarUrl) {
+        URL.revokeObjectURL(avatarUrl);
+      }
+    };
+  }, [avatarUrl]);
+
+  const onSubmit: onUploadSubmit = async (data) => {
     if (selectedFile) {
-      uploadAvatar({
-        avatar: selectedFile,
-        posX: String(data.posX),
-        posY: String(data.posY),
-        scale: String(data.scale),
+      startSubmitting(async () => {
+        const res = await uploadAvatarAction({
+          avatar: selectedFile,
+          posX: String(data.posX),
+          posY: String(data.posY),
+          scale: String(data.scale),
+        });
+
+        if (res.success && onSuccess && res.data) {
+          onSuccess(res.data);
+        }
       });
     }
   };
 
-  const selectFile = (file?: File) => {
-    setSelectedFile(file);
-    setAvatarUrl(getFileUrl(file) as string);
-  };
-
   const handleFileChange: ChangeEventHandler<HTMLInputElement> = (e) => {
-    selectFile(e.target.files ? e.target.files[0] : undefined);
+    setSelectedFile(e.target.files ? e.target.files[0] : undefined);
   };
-
-  useEffect(() => {
-    if (file) {
-      selectFile(file);
-    }
-  }, [file, setSelectedFile]);
-
-  useEffect(() => {
-    if (result.data && onSuccess) {
-      onSuccess(result.data);
-    }
-  }, [result.data, onSuccess]);
 
   // Render the component's JSX structure.
   return (
     <Box
-      sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        ...sx,
+      }}
     >
+      <BackdropLoader isOpen={isSubmitting} />
       <Box
         component={"h4"}
         sx={{
@@ -145,7 +160,9 @@ const UploadForm: React.FC<Props> = ({ onSuccess }) => {
           </Button>
         </Box>
       ) : (
-        <AvatarEditForm avatarUrl={avatarUrl as string} onSubmit={onSubmit} />
+        avatarUrl && (
+          <AvatarEditForm avatarUrl={avatarUrl} onSubmit={onSubmit} />
+        )
       )}
       {!selectedFile && (
         <Box sx={{ width: "100%", mt: "100px" }}>
@@ -163,4 +180,5 @@ export default UploadForm;
 // Exported type alias used for typing shared data shapes.
 export type Props = {
   onSuccess?: (data: Avatar) => void;
+  sx?: SxProps;
 };

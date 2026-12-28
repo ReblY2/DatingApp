@@ -11,7 +11,7 @@ export type TValidationFunction = (
 ) => boolean | string | Promise<boolean | string>;
 // Exported type alias used for typing shared data shapes.
 export type TArrayValidationFunction = (
-  value: any[],
+  value: unknown[],
 ) => boolean | string | Promise<boolean | string>;
 // Exported type alias used for typing shared data shapes.
 export type TDateValidationFunction = (
@@ -37,6 +37,13 @@ export type TControllerField<FV extends FieldValues> = ControllerRenderProps<
   FV,
   Path<FV>
 >;
+export type APIResponse<D> = Promise<{
+  data?: D;
+  responseCookies?: {
+    getShortValues: () => string[];
+    getFullValues: () => string[];
+  };
+}>;
 
 export { Colors } from "./colors";
 export { PaletteColors } from "./colors";
@@ -44,3 +51,5 @@ export { type PaletteShade } from "./colors";
 export { type ThemeColor } from "./colors";
 
 export * from "./statusCodes";
+export type { OnboardingStep } from "./onboarding";
+export { ResponseOnboardingStep, ClientOnboardingStep } from "./onboarding";

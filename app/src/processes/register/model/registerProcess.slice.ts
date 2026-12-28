@@ -1,8 +1,6 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-import { ResponseOnboardingStep } from "@/features/auth";
-
-import { OnboardingStep } from "../types";
+import { OnboardingStep, ResponseOnboardingStep } from "@/shared/types";
 
 // State shape for initial.
 const initialState: TInitialState = {
@@ -16,7 +14,7 @@ const registerProcessSlice = createSlice({
   name: "app",
   initialState,
   reducers: {
-    setCurrentStep: (state, action: PayloadAction<OnboardingStep>) => {
+    setStep: (state, action: PayloadAction<OnboardingStep>) => {
       if (action.payload !== ResponseOnboardingStep.REGISTERED) {
         state.currentStep = action.payload;
       } else {
@@ -26,9 +24,17 @@ const registerProcessSlice = createSlice({
   },
 });
 
+const { setStep } = registerProcessSlice.actions;
+
+export const setCurrentStep = createAsyncThunk(
+  "registerProcess/setCurrentStep",
+  async (step: OnboardingStep, { dispatch }) => {
+    dispatch(setStep(step));
+  },
+);
+
 // Redux slice that manages registerProcess state.
 export default registerProcessSlice.reducer;
-export const { setCurrentStep } = registerProcessSlice.actions;
 
 // Exported type alias used for typing shared data shapes.
 export type TInitialState = {
