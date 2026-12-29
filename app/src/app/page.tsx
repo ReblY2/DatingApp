@@ -1,6 +1,8 @@
 import { cacheLife } from "next/cache";
-import { Box, Button, SxProps, Theme } from "@mui/material";
+import { Box } from "@mui/material";
 
+import HeaderButton from "./HeaderButton";
+import GradientHeaderButton from "./GradientHeaderButton";
 import styles from "./landingPage.module.scss";
 
 const getStatistics = async () => {
@@ -15,52 +17,6 @@ const getStatistics = async () => {
     { value: "100+", label: "Метчів на добу", style: "matches" },
     { value: "100%", label: "Верифікація КПІ", style: "verified" },
   ] as const;
-};
-
-const headerButtonSx = {
-  color: "#fff",
-  borderColor: "#1b2532",
-  borderRadius: "15px",
-  fontSize: "14px",
-  padding: "0 15px",
-  fontWeight: 600,
-  textTransform: "none",
-  "&:hover": {
-    borderColor: "#344154",
-  },
-};
-
-const HeaderButton: React.FC<HeaderButtonProps> = ({ children, sx }) => {
-  return (
-    <Button
-      variant="outlined"
-      className={styles.headerButton}
-      sx={[headerButtonSx, ...(Array.isArray(sx) ? sx : sx ? [sx] : [])]}
-    >
-      {children}
-    </Button>
-  );
-};
-
-const gradientHeaderButtonSx = {
-  background: "linear-gradient(105deg, #ed3f9f 0%, #aa2fe4 100%)",
-  boxShadow: "0 0 16px rgba(237, 63, 159, 0.35)",
-};
-
-const GradientHeaderButton: React.FC<HeaderButtonProps> = ({
-  children,
-  sx,
-}) => {
-  return (
-    <HeaderButton
-      sx={[
-        gradientHeaderButtonSx,
-        ...(Array.isArray(sx) ? sx : sx ? [sx] : []),
-      ]}
-    >
-      {children}
-    </HeaderButton>
-  );
 };
 
 const StartPage = async () => {
@@ -90,12 +46,17 @@ const StartPage = async () => {
           Реєстрація
         </GradientHeaderButton>
       </Box>
+      <Box component={"main"}>
+        <Box className={styles.announcementBadge}>
+          <Box
+            component={"span"}
+            className={styles.announcementBadgeDecoration}
+          ></Box>
+        </Box>
+        <Box className={styles.info}></Box>
+      </Box>
     </Box>
   );
 };
 
 export default StartPage;
-type HeaderButtonProps = {
-  children: React.ReactNode;
-  sx?: SxProps<Theme>;
-};

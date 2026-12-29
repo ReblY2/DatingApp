@@ -23,4 +23,17 @@
       background-color: #9c9c9c;
     }
   }
+
+  .announcementBadge {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    .announcementBadgeDecoration {
+      width: 8px;
+      height: 8px;
+    }
+  }
 }

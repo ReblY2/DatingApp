@@ -1,14 +1,29 @@
 import { createTheme, ThemeOptions } from "@mui/material";
 
-// Factory helper that creates theme objects or state.
 export const darkTheme = createTheme({
   components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          fontFamily: "var(--font-secondary), sans-serif",
+        },
+      },
+    },
     typography: {
       fontFamily: [
-        "var(--font-primary)", // Primary font
+        "var(--font-primary)",
         "Arial", // Fallback fonts
         "sans-serif",
       ].join(","),
+      h1: {
+        fontFamily: "var(--font-secondary), sans-serif",
+      },
+      h2: {
+        fontFamily: "var(--font-secondary), sans-serif",
+      },
+      button: {
+        fontFamily: "var(--font-secondary), sans-serif",
+      },
     },
     MuiTypography: {
       defaultProps: {
@@ -22,10 +37,10 @@ export const darkTheme = createTheme({
   palette: {
     mode: "dark",
     primary: {
-      main: "#FF1D4A",
+      main: "#F170B7",
     },
     secondary: {
-      main: "#00FFC8",
+      main: "#24CEED",
     },
     info: {
       main: "#3C66FF",
