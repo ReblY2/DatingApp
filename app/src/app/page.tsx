@@ -4,6 +4,7 @@ import { Box } from "@mui/material";
 import HeaderButton from "./HeaderButton";
 import GradientHeaderButton from "./GradientHeaderButton";
 import styles from "./landingPage.module.scss";
+import AnnouncementBadge from "./AnnouncementBadge";
 
 const getStatistics = async () => {
   "use cache";
@@ -47,12 +48,7 @@ const StartPage = async () => {
         </GradientHeaderButton>
       </Box>
       <Box component={"main"}>
-        <Box className={styles.announcementBadge}>
-          <Box
-            component={"span"}
-            className={styles.announcementBadgeDecoration}
-          ></Box>
-        </Box>
+        <AnnouncementBadge className={styles.announcementBadgeMargins} />
         <Box className={styles.info}></Box>
       </Box>
     </Box>
