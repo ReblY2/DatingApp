@@ -10,6 +10,7 @@ const gradientHeaderButtonSx: ButtonOwnProps["sx"] = {
 const GradientHeaderButton: React.FC<HeaderButtonProps> = ({
   children,
   sx,
+  ...props
 }) => {
   return (
     <HeaderButton
@@ -17,6 +18,7 @@ const GradientHeaderButton: React.FC<HeaderButtonProps> = ({
         gradientHeaderButtonSx,
         ...(Array.isArray(sx) ? sx : sx ? [sx] : []),
       ]}
+      {...props}
     >
       {children}
     </HeaderButton>

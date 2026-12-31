@@ -1,10 +1,13 @@
 import { cacheLife } from "next/cache";
 import { Box, Typography } from "@mui/material";
+import ShieldOutlined from "@mui/icons-material/ShieldOutlined";
+import PlayArrow from "@mui/icons-material/PlayArrow";
 
 import HeaderButton from "./HeaderButton";
 import GradientHeaderButton from "./GradientHeaderButton";
 import styles from "./landingPage.module.scss";
 import AnnouncementBadge from "./AnnouncementBadge";
+import classNames from "classnames";
 
 const getStatistics = async () => {
   "use cache";
@@ -47,7 +50,7 @@ const StartPage = async () => {
           Реєстрація
         </GradientHeaderButton>
       </Box>
-      <Box component={"main"}>
+      <Box component={"main"} className={styles.main}>
         <AnnouncementBadge className={styles.announcementBadgeMargins} />
         <Box className={styles.info}>
           <Typography variant="h1" className={styles.title}>
@@ -59,6 +62,25 @@ const StartPage = async () => {
             для стартапу. Все безпечно, тільки для перевірених студентів та
             випускників.
           </Box>
+        </Box>
+        <Box className={styles.ctaButtons}>
+          <GradientHeaderButton
+            className={styles.ctaButton}
+            endIcon={<PlayArrow sx={{ width: "25px", height: "25px" }} />}
+          >
+            Створити профіль
+          </GradientHeaderButton>
+          <HeaderButton
+            startIcon={
+              <ShieldOutlined
+                color={"primary"}
+                sx={{ width: "25px", height: "25px" }}
+              />
+            }
+            className={classNames(styles.ctaButton, styles.loginBtn)}
+          >
+            Вхід за поштою КПІ
+          </HeaderButton>
         </Box>
       </Box>
     </Box>
