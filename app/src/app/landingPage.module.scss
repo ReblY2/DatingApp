@@ -87,7 +87,7 @@
       height: 116px;
       width: 100%;
       position: relative;
-      margin-top: 35px;
+      margin-top: 20px;
 
       .ctaButton {
         border-radius: 50px;
@@ -95,7 +95,7 @@
         font: {
           size: 16px;
           weight: 800;
-        };
+        }
 
         &.loginBtn {
           position: absolute;
@@ -103,6 +103,45 @@
           right: 0;
         }
       }
+    }
+
+    .statistics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      text-align: center;
+    }
+
+    .statistic {
+      min-width: 0;
+    }
+
+    .statisticValue,
+    .statisticLabel {
+      margin: 0;
+    }
+
+    .statisticValue {
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      font-family: var(--font-secondary), serif;
+    }
+
+    .statisticLabel {
+      color: #9299a7;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .matches .statisticValue {
+      color: #F170B7;
+    }
+
+    .verified .statisticValue {
+      color: #24CEED;
     }
   }
 }

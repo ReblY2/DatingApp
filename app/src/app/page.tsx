@@ -2,29 +2,30 @@ import { cacheLife } from "next/cache";
 import { Box, Typography } from "@mui/material";
 import ShieldOutlined from "@mui/icons-material/ShieldOutlined";
 import PlayArrow from "@mui/icons-material/PlayArrow";
+import Divider from "@mui/material/Divider";
+import classNames from "classnames";
 
 import HeaderButton from "./HeaderButton";
 import GradientHeaderButton from "./GradientHeaderButton";
 import styles from "./landingPage.module.scss";
 import AnnouncementBadge from "./AnnouncementBadge";
-import classNames from "classnames";
 
 const getStatistics = async () => {
   "use cache";
 
   cacheLife({ stale: 300, revalidate: 3600, expire: 86400 });
 
-  // ... data fetching
+  // ... server data fetching
 
   return [
-    { value: "3120+", label: "Студенти щодня", style: "students" },
-    { value: "100+", label: "Метчів на добу", style: "matches" },
-    { value: "100%", label: "Верифікація КПІ", style: "verified" },
+    { value: "3120+", label: "Студентів щодня", style: "students" }, // server value
+    { value: "100+", label: "Метчів на добу", style: "matches" }, // server value
+    { value: "100%", label: "Верифікація КПІ", style: "verified" }, // static value
   ] as const;
 };
 
 const StartPage = async () => {
-  await getStatistics(); // from server in feature
+  const statistics = await getStatistics(); // from server in feature
 
   return (
     <Box className={styles.startpage}>
@@ -52,7 +53,7 @@ const StartPage = async () => {
       </Box>
       <Box component={"main"} className={styles.main}>
         <AnnouncementBadge className={styles.announcementBadgeMargins} />
-        <Box className={styles.info}>
+        <Box component={"section"} className={styles.info}>
           <Typography variant="h1" className={styles.title}>
             Твоє нове коло знайомств у
             <span className={styles.titleAccent}>КПІ</span>
@@ -81,6 +82,26 @@ const StartPage = async () => {
           >
             Вхід за поштою КПІ
           </HeaderButton>
+        </Box>
+        <Divider sx={{ margin: "20px 0" }} />
+        <Box
+          component="section"
+          className={styles.statistics}
+          aria-label="Статистика платформи"
+        >
+          {statistics.map((statistic) => (
+            <Box
+              key={statistic.style}
+              className={classNames(styles.statistic, styles[statistic.style])}
+            >
+              <Box component="p" className={styles.statisticValue}>
+                {statistic.value}
+              </Box>
+              <Box component="p" className={styles.statisticLabel}>
+                {statistic.label}
+              </Box>
+            </Box>
+          ))}
         </Box>
       </Box>
     </Box>
