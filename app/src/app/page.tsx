@@ -9,6 +9,7 @@ import HeaderButton from "./HeaderButton";
 import GradientHeaderButton from "./GradientHeaderButton";
 import styles from "./landingPage.module.scss";
 import AnnouncementBadge from "./AnnouncementBadge";
+import Radar from "./Radar";
 
 const getStatistics = async () => {
   "use cache";
@@ -103,6 +104,7 @@ const StartPage = async () => {
             </Box>
           ))}
         </Box>
+        <Radar />
       </Box>
     </Box>
   );
