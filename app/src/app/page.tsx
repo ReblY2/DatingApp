@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 
 import HeaderButton from "./HeaderButton";
 import GradientHeaderButton from "./GradientHeaderButton";
@@ -21,7 +21,7 @@ const getStatistics = async () => {
 };
 
 const StartPage = async () => {
-  const statistics = await getStatistics(); // from server in feature
+  await getStatistics(); // from server in feature
 
   return (
     <Box className={styles.startpage}>
@@ -49,7 +49,17 @@ const StartPage = async () => {
       </Box>
       <Box component={"main"}>
         <AnnouncementBadge className={styles.announcementBadgeMargins} />
-        <Box className={styles.info}></Box>
+        <Box className={styles.info}>
+          <Typography variant="h1" className={styles.title}>
+            Твоє нове коло знайомств у
+            <span className={styles.titleAccent}>КПІ</span>
+          </Typography>
+          <Box component="p" className={styles.description}>
+            Знаходь кохання, друзів на каву, однодумців у бібліотеку чи команду
+            для стартапу. Все безпечно, тільки для перевірених студентів та
+            випускників.
+          </Box>
+        </Box>
       </Box>
     </Box>
   );

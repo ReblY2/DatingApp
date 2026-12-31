@@ -1,28 +1,28 @@
 import { createTheme, ThemeOptions } from "@mui/material";
 
 export const darkTheme = createTheme({
+  typography: {
+    fontFamily: [
+      "var(--font-primary)",
+      "Arial", // Fallback fonts
+      "sans-serif",
+    ].join(","),
+    h1: {
+      fontFamily: "var(--font-secondary), sans-serif",
+    },
+    h2: {
+      fontFamily: "var(--font-secondary), sans-serif",
+    },
+    button: {
+      fontFamily: "var(--font-secondary), sans-serif",
+    },
+  },
   components: {
     MuiButton: {
       styleOverrides: {
         root: {
           fontFamily: "var(--font-secondary), sans-serif",
         },
-      },
-    },
-    typography: {
-      fontFamily: [
-        "var(--font-primary)",
-        "Arial", // Fallback fonts
-        "sans-serif",
-      ].join(","),
-      h1: {
-        fontFamily: "var(--font-secondary), sans-serif",
-      },
-      h2: {
-        fontFamily: "var(--font-secondary), sans-serif",
-      },
-      button: {
-        fontFamily: "var(--font-secondary), sans-serif",
       },
     },
     MuiTypography: {
