@@ -6,6 +6,9 @@ $light: #ffffff;
 $green-dark: #697565;
 $gray: #8b8b8b;
 
+//redesign
+$dark-text: #9299a7;
+
 // All theme colors
 $primary: #e3507c;
 $secondary: #00ffc8;
@@ -16,4 +19,4 @@ $light-scheme:
 $info--dark: #080c14;
 
 $dark-scheme:
-  $info-dark--dark, $info--dark, $light, $triadic-light, $info--dark;
+  $info-dark--dark, $info--dark, $dark-text, $triadic-light, $info--dark;

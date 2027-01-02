@@ -1,6 +1,6 @@
 "use client";
 
-import { ThemeProvider } from "@mui/material";
+import { CssBaseline, ThemeProvider } from "@mui/material";
 import { useTheme } from "next-themes";
 import { useMemo } from "react";
 
@@ -19,7 +19,12 @@ const Provider: React.FC<Props> = ({ children }) => {
   }, [resolvedTheme]);
 
   // Render the component's JSX structure.
-  return <ThemeProvider theme={theme}>{children}</ThemeProvider>;
+  return (
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      {children}
+    </ThemeProvider>
+  );
 };
 
 // Provider that supplies Theme context or state.

@@ -143,5 +143,93 @@
     .verified .statisticValue {
       color: #24ceed;
     }
+
+    .eventsContainer {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 470px);
+      box-sizing: border-box;
+      margin: 40px auto 0;
+      padding: 28px 24px 24px;
+      border: 1px solid rgba(76, 91, 124, 0.38);
+      border-radius: 20px;
+      background: rgb(20 22 46 / 0.67);
+      box-shadow:
+        0 16px 44px rgba(0, 0, 0, 0.24),
+        0 0 28px rgba(230, 56, 154, 0.1);
+
+      .eventsHeader {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        .eventsStatus {
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          background-color: #10c99b;
+          box-shadow: 0 0 12px rgba(16, 201, 155, 0.25);
+        }
+
+        .eventsTitle {
+          margin: 0;
+            font-size: 20px;
+          font-weight: 800;
+          line-height: 1.25;
+        }
+      }
+
+      .eventsSubtitle {
+        margin: 10px 0 0;
+        color: #9299a7;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+
+      .eventsDivider {
+        margin-top: 20px;
+      }
+
+      .eventCard {
+        margin-top: 20px;
+        padding: 14px;
+        border-radius: 20px;
+        background: rgb(19 25 36 / 0.6);
+
+        .eventTitle {
+          font-size: 18px;
+          line-height: 1.3;
+          font-weight: 800;
+        }
+
+        .eventDetails {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 7px;
+          margin: 10px 0 14px;
+
+          .eventDescription {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.45;
+          }
+
+          .eventAttendance {
+            flex: 0 0 auto;
+            padding: 2px 7px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.3;
+            white-space: nowrap;
+          }
+        }
+
+        .joinEventButton {
+          font-weight: 600;
+        }
+      }
+    }
   }
 }

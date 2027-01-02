@@ -10,6 +10,7 @@ import GradientHeaderButton from "./GradientHeaderButton";
 import styles from "./landingPage.module.scss";
 import AnnouncementBadge from "./AnnouncementBadge";
 import Radar from "./Radar";
+import StartpageEventCard from "./StartpageEventCard";
 
 const getStatistics = async () => {
   "use cache";
@@ -104,7 +105,28 @@ const StartPage = async () => {
             </Box>
           ))}
         </Box>
-        <Radar />
+        <Box
+          component="section"
+          className={styles.eventsContainer}
+          aria-labelledby="events-title"
+        >
+          <Box className={styles.eventsHeader}>
+            <Box className={styles.eventsStatus} aria-hidden="true" />
+            <Typography
+              id="events-title"
+              variant="h2"
+              className={styles.eventsTitle}
+            >
+              Доступні події КПІ
+            </Typography>
+          </Box>
+          <Box component="p" className={styles.eventsSubtitle}>
+            Обери точку на радарі, і знайди компанію
+          </Box>
+          <Divider className={styles.eventsDivider} />
+          <Radar />
+          <StartpageEventCard color={"#24CEED"} />
+        </Box>
       </Box>
     </Box>
   );

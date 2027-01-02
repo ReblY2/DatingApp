@@ -2,14 +2,29 @@ import { createTheme, ThemeOptions } from "@mui/material";
 
 // Factory helper that creates theme objects or state.
 export const lightTheme = createTheme({
-  components: {
-    typography: {
-      fontFamily: [
-        "var(--font-primary)", // Primary font
-        "Arial", // Fallback fonts
-        "sans-serif",
-      ].join(","),
+  typography: {
+    fontFamily: [
+      "var(--font-primary)",
+      "Arial", // Fallback fonts
+      "sans-serif",
+    ].join(","),
+    h1: {
+      fontFamily: "var(--font-secondary), sans-serif",
+      color: "#ffffff",
     },
+    h2: {
+      fontFamily: "var(--font-secondary), sans-serif",
+      color: "#ffffff",
+    },
+    h3: {
+      fontFamily: "var(--font-secondary), sans-serif",
+      color: "#ffffff",
+    },
+    button: {
+      fontFamily: "var(--font-secondary), sans-serif",
+    },
+  },
+  components: {
     MuiTypography: {
       defaultProps: {
         variantMapping: {
@@ -21,6 +36,9 @@ export const lightTheme = createTheme({
   },
   palette: {
     mode: "dark",
+    text: {
+      primary: "#9299a7",
+    },
     primary: {
       main: "#FF1D4A",
     },

@@ -9,12 +9,19 @@ export const darkTheme = createTheme({
     ].join(","),
     h1: {
       fontFamily: "var(--font-secondary), sans-serif",
+      color: "#ffffff",
     },
     h2: {
       fontFamily: "var(--font-secondary), sans-serif",
+      color: "#ffffff",
+    },
+    h3: {
+      fontFamily: "var(--font-secondary), sans-serif",
+      color: "#ffffff",
     },
     button: {
       fontFamily: "var(--font-secondary), sans-serif",
+      color: "#ffffff",
     },
   },
   components: {
@@ -29,6 +36,7 @@ export const darkTheme = createTheme({
       defaultProps: {
         variantMapping: {
           h1: "h1",
+          h2: "h2",
           h3: "h3",
         },
       },
@@ -36,6 +44,9 @@ export const darkTheme = createTheme({
   },
   palette: {
     mode: "dark",
+    text: {
+      primary: "#9299a7",
+    },
     primary: {
       main: "#F170B7",
     },
